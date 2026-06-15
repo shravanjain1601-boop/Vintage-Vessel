@@ -1,0 +1,6 @@
+{
+  "name": "Vintage Vessel: Heritage Food Finder",
+  "description": "Explores the dual-heritage chronicles cataloging historically verified food spots over 114 years of royal Mysuru cuisine.",
+  "requestFramePermissions": ["geolocation", "microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

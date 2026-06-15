@@ -1,0 +1,32 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Default deny catch-all
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    // Validation for User entity
+    function isValidUser(data) {
+      return data.name is string && data.name.size() > 0 &&
+             data.phone is string && data.phone.size() >= 10 &&
+             data.gender in ['male', 'female', 'others'];
+    }
+
+    match /users/{phone} {
+      // For this simplified "Mysore Registry" auth, we trust the phone number.
+      allow get: if true;
+      allow create: if isValidUser(incoming()) && incoming().phone == phone;
+      allow update: if isValidUser(incoming()) && incoming().phone == phone;
+      allow delete: if true;
+    }
+  }
+}
